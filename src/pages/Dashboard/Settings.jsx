@@ -14,6 +14,7 @@ import {
 
 const ACTIVE_USER_KEY = "habitrix_activeUser";
 const USERS_KEY = "habitrix_users";
+const NOTIFICATION_PREFS_PREFIX = "habitrix_notification_prefs";
 
 export default function Settings() {
   const navigate = useNavigate();
@@ -82,7 +83,7 @@ export default function Settings() {
           avatarDataUrl: user.avatarDataUrl || "",
         });
 
-        setNotifications({
+        const initialNotifications = {
           habitReminders:
             typeof user.notifications?.habitReminders === "boolean"
               ? user.notifications.habitReminders
@@ -95,7 +96,21 @@ export default function Settings() {
             typeof user.notifications?.weeklySummaryEmail === "boolean"
               ? user.notifications.weeklySummaryEmail
               : true,
-        });
+        };
+
+        setNotifications(initialNotifications);
+
+        if (typeof window !== "undefined") {
+          try {
+            const prefsKey = `${NOTIFICATION_PREFS_PREFIX}_${activeUserId}`;
+            window.localStorage.setItem(
+              prefsKey,
+              JSON.stringify(initialNotifications)
+            );
+          } catch (err) {
+            console.error("Failed to cache notification preferences", err);
+          }
+        }
 
         setIsReady(true);
       } catch (error) {
@@ -233,13 +248,25 @@ export default function Settings() {
     setNotifSaved(false);
     try {
       const updatedUser = await apiUpdateUserSettings(userId, notifications);
-      setNotifications({
+      const normalized = {
         habitReminders: updatedUser.notifications?.habitReminders ?? true,
         moodTrackerReminders:
           updatedUser.notifications?.moodTrackerReminders ?? false,
         weeklySummaryEmail:
           updatedUser.notifications?.weeklySummaryEmail ?? true,
-      });
+      };
+
+      setNotifications(normalized);
+
+      if (typeof window !== "undefined") {
+        try {
+          const prefsKey = `${NOTIFICATION_PREFS_PREFIX}_${userId}`;
+          window.localStorage.setItem(prefsKey, JSON.stringify(normalized));
+        } catch (err) {
+          console.error("Failed to cache notification preferences after save", err);
+        }
+      }
+
       setNotifSaved(true);
       setTimeout(() => setNotifSaved(false), 2500);
     } catch (error) {

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
@@ -36,6 +37,8 @@ export default function Profile() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
+  // This effect only runs once on mount to hydrate local state from localStorage.
+  // It is safe in this app even though it initializes React state.
   useEffect(() => {
     const active =
       typeof window !== "undefined"

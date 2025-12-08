@@ -155,12 +155,6 @@ function DayDrawer({ open, onClose, dayKey, dayObj, onSaveDay }) {
   const [localNotes, setLocalNotes] = useState(dayObj?.notes || []);
   const [newNote, setNewNote] = useState("");
 
-  useEffect(() => {
-    setLocalMood(dayObj?.mood || null);
-    setLocalNotes(dayObj?.notes || []);
-    setNewNote("");
-  }, [dayObj, dayKey]);
-
   const addNote = () => {
     if (!newNote.trim()) return;
     setLocalNotes([...localNotes, { id: Date.now(), text: newNote }]);
@@ -880,6 +874,7 @@ export default function MoodTracker() {
 
           {/* Drawer */}
           <DayDrawer
+            key={drawerDate || "drawer"}
             open={drawerOpen}
             onClose={closeDrawer}
             dayKey={drawerDate}
