@@ -106,7 +106,9 @@ export default function Topbar({ username, handle, avatar, completion, onToggleS
           </button>
 
           {isNotificationsOpen && (
-            <div className="absolute right-0 z-30 mt-3 w-80 max-h-96 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-xs text-slate-100 shadow-xl shadow-slate-900/80">
+            <div
+              className="absolute z-30 mt-3 max-h-96 w-[calc(100vw-2rem)] max-w-sm left-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-xs text-slate-100 shadow-xl shadow-slate-900/80 sm:left-auto sm:right-0 sm:w-80"
+            >
               <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold">Notifications</span>
